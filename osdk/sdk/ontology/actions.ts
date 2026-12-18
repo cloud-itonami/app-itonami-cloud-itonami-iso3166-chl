@@ -1,5 +1,3 @@
-export { activateGovernor } from './actions/activateGovernor.js';
-export { advanceMarketEntryPhase } from './actions/advanceMarketEntryPhase.js';
-export { recordStatuteCheck } from './actions/recordStatuteCheck.js';
-export { registerCultureEntry } from './actions/registerCultureEntry.js';
-export { verifyRut } from './actions/verifyRut.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

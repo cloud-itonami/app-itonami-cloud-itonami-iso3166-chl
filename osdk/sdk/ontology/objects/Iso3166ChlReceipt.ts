@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StatuteComplianceRecord } from './StatuteComplianceRecord.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
-import type { MarketEntryRegistry } from './MarketEntryRegistry.js';
+import type { Iso3166ChlSchemeEntry } from './Iso3166ChlSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupplierRegistration {
+export namespace Iso3166ChlReceipt {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iso3166Code'
-    | 'legalName'
-    | 'registrationTimestamp'
-    | 'rutNumber'
-    | 'rutVerified'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly complianceRecords: StatuteComplianceRecord.ObjectSet;
-    readonly phases: MarketEntryPhase.ObjectSet;
-    readonly registry: $SingleLinkAccessor<MarketEntryRegistry>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166ChlSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,12 +58,6 @@ export namespace SupplierRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,33 +70,39 @@ export namespace SupplierRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Code'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iso3166Code: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'ReceiptId'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RutNumber'
+     *   display name: 'RootCid'
      */
-    readonly rutNumber: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RutVerified'
+     *   display name: 'SchemeEntryId'
      */
-    readonly rutVerified: $PropType['boolean'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace SupplierRegistration {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupplierRegistration, SupplierRegistration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166ChlReceipt, Iso3166ChlReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplierRegistration.Props = keyof SupplierRegistration.Props,
-  > = $Osdk.Instance<SupplierRegistration, OPTIONS, K>;
+    K extends keyof Iso3166ChlReceipt.Props = keyof Iso3166ChlReceipt.Props,
+  > = $Osdk.Instance<Iso3166ChlReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplierRegistration.Props = keyof SupplierRegistration.Props,
+    K extends keyof Iso3166ChlReceipt.Props = keyof Iso3166ChlReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupplierRegistration extends $ObjectTypeDefinition {
+export interface Iso3166ChlReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupplierRegistration';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166ChlReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupplierRegistration.ObjectSet;
-    props: SupplierRegistration.Props;
-    linksType: SupplierRegistration.Links;
-    strictProps: SupplierRegistration.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SupplierRegistration';
-    description: 'A registered public-sector supplier entity in the Chile market-entry pipeline, tracked through compliance phases.';
-    displayName: 'Supplier Registration';
+    objectSet: Iso3166ChlReceipt.ObjectSet;
+    props: Iso3166ChlReceipt.Props;
+    linksType: Iso3166ChlReceipt.Links;
+    strictProps: Iso3166ChlReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166ChlReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-CHL.';
+    displayName: 'ISO3166-CHL Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface SupplierRegistration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      complianceRecords: $ObjectMetadata.Link<StatuteComplianceRecord, true>;
-      phases: $ObjectMetadata.Link<MarketEntryPhase, true>;
-      registry: $ObjectMetadata.Link<MarketEntryRegistry, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166ChlSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface SupplierRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,33 +205,39 @@ export interface SupplierRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Code'
+       *   display name: 'OntologyVerificationState'
        */
-      iso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'ReceiptId'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RutNumber'
+       *   display name: 'RootCid'
        */
-      rutNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RutVerified'
+       *   display name: 'SchemeEntryId'
        */
-      rutVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface SupplierRegistration extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SupplierRegistration';
+    rid: 'ri.Iso3166ChlReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SupplierRegistration = {
+export const Iso3166ChlReceipt = {
   type: 'object',
-  apiName: 'SupplierRegistration',
+  apiName: 'Iso3166ChlReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupplierRegistration',
+    rid: 'ri.Iso3166ChlReceipt',
   },
-} satisfies SupplierRegistration & { internalDoNotUseMetadata: { rid: string } } as SupplierRegistration;
+} satisfies Iso3166ChlReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166ChlReceipt;
